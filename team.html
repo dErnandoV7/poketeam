@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéCenter Team Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero__content">
+            <div class="hero__badge">PokéCenter Championship</div>
+            <h1>Monte times campeões com total controle</h1>
+            <p>Gerencie múltiplas equipes, compare formas, habilidades e itens e mantenha tudo sincronizado com a página dedicada de ficha técnica.</p>
+            <div class="hero__actions">
+                <a class="button" href="pokedex.html">Buscar na Pokédex</a>
+                <a class="button" href="ficha.html">Ver Ficha Técnica</a>
+                <a class="button button--ghost" href="index.html">Voltar ao Battle Hub</a>
+                <button id="matchmaker-open" type="button" class="button button--ghost">Organizar confrontos</button>
+            </div>
+        </div>
+        <div class="hero__status" id="status-banner" hidden></div>
+    </header>
+
+    <main class="layout">
+        <section class="panel panel--team" aria-labelledby="team-heading">
+            <header class="panel__header">
+                <div>
+                    <h2 id="team-heading">Gerenciador de Times</h2>
+                    <p>Monte equipes competitivas completas com até seis slots, incluindo formas, habilidades, itens e quatro golpes.</p>
+                </div>
+                <div class="team-actions">
+                    <button id="showdown-open" type="button" class="secondary">Importar Showdown</button>
+                    <button id="new-team">Novo time</button>
+                    <button id="duplicate-team" disabled>Duplicar</button>
+                    <button id="clear-team" class="secondary" type="button">Limpar time</button>
+                    <button id="delete-team" disabled>Excluir</button>
+                </div>
+            </header>
+            <section class="team-generator" aria-label="Gerador de times meta">
+                <form id="team-generator-form" class="team-generator__form" autocomplete="off">
+                    <div class="team-generator__controls">
+                        <label>Tipo de equipe
+                            <select name="mode" required>
+                                <option value="random">Aleatória (completa)</option>
+                                <option value="competitive-ou" selected>Competitiva OU</option>
+                                <option value="competitive-uu">Competitiva UU</option>
+                                <option value="regional">Regional</option>
+                            </select>
+                        </label>
+                        <label>Formato
+                            <select name="format" required>
+                                <option value="singles" selected>1v1 (Singles)</option>
+                                <option value="doubles">2v2 (Doubles)</option>
+                            </select>
+                        </label>
+                        <label class="team-generator__region" data-region hidden>Região
+                            <select name="region"></select>
+                        </label>
+                        <label>Estilo
+                            <select name="style">
+                                <option value="auto" selected>Ajuste automático</option>
+                                <option value="aggressive">Ofensivo</option>
+                                <option value="balanced">Balanceado</option>
+                                <option value="defensive">Defensivo</option>
+                            </select>
+                        </label>
+                        <button type="submit" class="team-generator__submit">Gerar equipe meta</button>
+                    </div>
+                    <p class="team-generator__hint">Times competitivos são carregados de fontes externas (como Smogon ou Pokepaste) e incluem itens, habilidades, EVs/IVs, golpes e Tera Types otimizados.</p>
+                </form>
+            </section>
+            <div class="team-switcher" id="team-tabs" role="tablist" aria-label="Times salvos"></div>
+            <div class="team-editor" id="team-editor"></div>
+        </section>
+
+        <section class="panel panel--analytics" aria-labelledby="analytics-heading">
+            <header class="panel__header">
+                <div>
+                    <h2 id="analytics-heading">Cobertura de Tipos</h2>
+                    <p>Visualize fraquezas, resistências e imunidades por Pokémon e um resumo consolidado do time.</p>
+                </div>
+                <button id="refresh-analytics" class="secondary">Recalcular</button>
+            </header>
+            <div class="analytics" id="analytics-view" data-empty>
+                <div class="empty-state">
+                    <p>Monte um time para analisar cobertura.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Dados ao vivo da <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokeAPI</a>. Desenvolvido para treinos competitivos.</p>
+    </footer>
+
+    <section class="modal" id="matchmaker" hidden>
+        <div class="modal__backdrop" data-matchmaker-close></div>
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="matchmaker-title">
+            <header class="modal__header">
+                <div>
+                    <h3 id="matchmaker-title">Gerar confrontos aleatórios</h3>
+                    <p>Informe a quantidade de jogadores e seus nomes para montar a tabela. Cada dupla se enfrenta uma vez.</p>
+                </div>
+                <button type="button" class="modal__close" data-matchmaker-close aria-label="Fechar">X</button>
+            </header>
+            <form id="matchmaker-form" class="matchmaker">
+                <div class="matchmaker__inputs">
+                    <label class="matchmaker__field">Quantidade de jogadores
+                        <select name="player-count" id="matchmaker-count" required>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6" selected>6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                            <option value="11">11</option>
+                            <option value="12">12</option>
+                        </select>
+                    </label>
+                    <div class="matchmaker__names" id="matchmaker-names"></div>
+                </div>
+                <footer class="matchmaker__footer">
+                    <button type="button" class="secondary" data-matchmaker-close>Cancelar</button>
+                    <button type="submit">Gerar confrontos</button>
+                </footer>
+            </form>
+            <section class="matchmaker__results" id="matchmaker-results" hidden>
+                <header>
+                    <h4>Confrontos sorteados</h4>
+                    <button type="button" class="secondary" id="matchmaker-reshuffle">Embaralhar novamente</button>
+                </header>
+                <ol class="matchmaker__list" id="matchmaker-list"></ol>
+            </section>
+        </div>
+    </section>
+
+    <section class="modal" id="showdown-modal" hidden>
+        <div class="modal__backdrop" data-showdown-close></div>
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="showdown-modal-title">
+            <header class="modal__header">
+                <div>
+                    <h3 id="showdown-modal-title">Importar time do Showdown</h3>
+                    <p>Cole o texto exportado do Pokémon Showdown para preencher automaticamente os seis slots.</p>
+                </div>
+                <button type="button" class="modal__close" data-showdown-close aria-label="Fechar">X</button>
+            </header>
+            <form id="showdown-import-form" class="showdown-import" autocomplete="off">
+                <label class="showdown-import__field">Texto do time
+                    <textarea id="showdown-import-text" name="showdown" rows="12" placeholder="Cole aqui seu time exportado do Pokémon Showdown"></textarea>
+                </label>
+                <div class="showdown-import__actions">
+                    <button type="button" class="secondary" id="showdown-import-clear">Limpar campo</button>
+                    <button type="submit">Importar do Showdown</button>
+                </div>
+                <p class="showdown-import__hint">Aceitamos até seis Pokémon por vez. Dados ausentes serão preenchidos com os valores padrão.</p>
+            </form>
+        </div>
+    </section>
+
+    <template id="team-slot-template">
+        <div class="team-slot" data-slot="">
+            <header class="team-slot__header">
+                <div class="team-slot__title"></div>
+                <button type="button" class="team-slot__remove" title="Remover Pokémon">Remover</button>
+            </header>
+            <div class="team-slot__content">
+                <div class="team-slot__row">
+                    <label>Pokémon
+                        <select class="team-slot__pokemon"></select>
+                    </label>
+                    <label>Forma
+                        <select class="team-slot__form" disabled></select>
+                    </label>
+                </div>
+                <div class="team-slot__row">
+                    <label>Habilidade
+                        <select class="team-slot__ability" disabled></select>
+                    </label>
+                    <label>Item
+                        <input type="search" class="team-slot__item" placeholder="Buscar item">
+                        <div class="suggestions" data-kind="item" hidden></div>
+                    </label>
+                </div>
+                <div class="team-slot__moves">
+                    <label>Golpes
+                        <div class="moves-grid"></div>
+                    </label>
+                </div>
+                <div class="team-slot__build" hidden>
+                    <span class="team-slot__build-title">Build competitivo</span>
+                    <div class="team-slot__build-grid">
+                        <div class="team-slot__stat">
+                            <span class="team-slot__stat-label">Natureza</span>
+                            <span class="team-slot__stat-value team-slot__nature">-</span>
+                        </div>
+                        <div class="team-slot__stat">
+                            <span class="team-slot__stat-label">EVs</span>
+                            <span class="team-slot__stat-value team-slot__evs">-</span>
+                        </div>
+                        <div class="team-slot__stat">
+                            <span class="team-slot__stat-label">IVs</span>
+                            <span class="team-slot__stat-value team-slot__ivs">-</span>
+                        </div>
+                    </div>
+                    <div class="team-slot__meta" hidden>
+                        <span class="team-slot__tag team-slot__tera"></span>
+                        <span class="team-slot__tag team-slot__role"></span>
+                    </div>
+                    <p class="team-slot__notes" hidden></p>
+                </div>
+            </div>
+            <footer class="team-slot__footer">
+                <div class="type-summary"></div>
+                <button type="button" class="team-slot__analytics">Ver cobertura</button>
+            </footer>
+        </div>
+    </template>
+
+    <template id="move-pill-template">
+        <div class="move-pill">
+            <input type="search" class="move-pill__input" placeholder="Adicionar golpe">
+            <div class="suggestions" data-kind="move" hidden></div>
+        </div>
+    </template>
+
+    <template id="type-breakdown-template">
+        <article class="type-card">
+            <header class="type-card__header">
+                <div class="type-card__title"></div>
+                <div class="type-card__types"></div>
+            </header>
+            <div class="type-card__body">
+                <dl class="type-card__grid"></dl>
+            </div>
+        </article>
+    </template>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

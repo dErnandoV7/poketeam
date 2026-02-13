@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéCenter Ficha Técnica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero__content">
+            <div class="hero__badge">PokéCenter Championship</div>
+            <h1>Ficha técnica com tradução em tempo real</h1>
+            <p>Pesquise qualquer Pokémon por nome ou número da Pokédex e visualize estatísticas, habilidades, golpes e descrição oficial em português.</p>
+            <div class="hero__actions">
+                <a class="button" href="pokedex.html">Explorar Pokédex</a>
+                <a class="button" href="team.html">Ir para o Team Builder</a>
+                <a class="button button--ghost" href="index.html">Voltar ao Battle Hub</a>
+            </div>
+        </div>
+        <div class="hero__status" id="status-banner" hidden></div>
+    </header>
+
+    <main class="layout">
+        <section class="panel panel--detail" aria-labelledby="detail-heading">
+            <header class="panel__header">
+                <div>
+                    <h2 id="detail-heading">Ficha Técnica Individual</h2>
+                    <p>Digite o nome ou número do Pokémon na busca seguinte para carregar os dados oficiais.</p>
+                </div>
+                <form id="detail-search" class="panel__search" autocomplete="off">
+                    <label class="sr-only" for="detail-search-input">Buscar Pokémon</label>
+                    <input id="detail-search-input" type="search" placeholder="Ex.: charizard, 6 ou pikachu" spellcheck="false">
+                    <button type="submit" class="button">Buscar</button>
+                </form>
+            </header>
+            <div class="detail" id="detail-view" data-empty>
+                <div class="empty-state">
+                    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="Poké Bola">
+                    <p>Use a busca acima para consultar um Pokémon.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Dados ao vivo da <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokeAPI</a>. Desenvolvido para treinos competitivos.</p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

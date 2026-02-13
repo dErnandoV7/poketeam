@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéCenter Battle Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero__content">
+            <div class="hero__badge">PokéCenter Championship</div>
+            <h1>Escolha a ferramenta certa para cada etapa</h1>
+            <p>Centralize sua preparação competitiva: consulte a Pokédex completa, monte equipes sob medida e avalie coberturas de tipos com dados oficiais da PokeAPI.</p>
+            <div class="hero__actions">
+                <a class="button" href="pokedex.html">Abrir Pokédex Completa</a>
+                <a class="button" href="ficha.html">Ver Ficha Técnica</a>
+                <a class="button button--ghost" href="team.html">Abrir Team Builder</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section class="panel" aria-labelledby="features-heading">
+            <header class="panel__header">
+                <div>
+                    <h2 id="features-heading">Ferramentas PokéCenter</h2>
+                    <p>Quatro experiências dedicadas para agilizar sua rotina competitiva.</p>
+                </div>
+            </header>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <h3>Pokédex Competitiva</h3>
+                    <p>Pesquise por nome, tipo ou número da Pokédex e encaminhe espécies direto para o Team Builder.</p>
+                    <a class="button" href="pokedex.html">Explorar Pokédex</a>
+                </article>
+                <article class="feature-card">
+                    <h3>Ficha Técnica Completa</h3>
+                    <p>Consulte estatísticas, habilidades e descrição oficial em português com apenas uma busca.</p>
+                    <a class="button" href="ficha.html">Abrir Ficha</a>
+                </article>
+                <article class="feature-card">
+                    <h3>Team Builder Avançado</h3>
+                    <p>Gerencie múltiplos times, sugira itens, formas e golpes e salve tudo no seu navegador.</p>
+                    <a class="button" href="team.html">Montar um Time</a>
+                </article>
+                <article class="feature-card">
+                    <h3>Analytics de Tipos</h3>
+                    <p>Confira resistências, fraquezas e imunidades consolidadas para cada Pokémon e para o time inteiro.</p>
+                    <a class="button button--ghost" href="team.html#analytics-heading">Ver Coberturas</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel" aria-labelledby="workflow-heading">
+            <header class="panel__header">
+                <div>
+                    <h2 id="workflow-heading">Fluxo sugerido</h2>
+                    <p>Em três passos você sai da pesquisa ao time pronto para competir.</p>
+                </div>
+            </header>
+            <ol class="workflow">
+                <li>
+                    <h3>1. Descubra</h3>
+                    <p>Use a Pokédex para estudar estatísticas base, tipagens e formas alternativas disponíveis.</p>
+                </li>
+                <li>
+                    <h3>2. Monte</h3>
+                    <p>Consulte a ficha detalhada para definir sets ideais e, em seguida, configure o time no Team Builder.</p>
+                </li>
+                <li>
+                    <h3>3. Analise</h3>
+                    <p>Revise a cobertura de tipos, identifique fraquezas críticas e tome decisões de ajustes antes da batalha.</p>
+                </li>
+            </ol>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Dados ao vivo da <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokeAPI</a>. Desenvolvido para treinos competitivos.</p>
+    </footer>
+</body>
+</html>
